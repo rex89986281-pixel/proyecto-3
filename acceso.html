@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Login con Acceso a Juego</title>
+</head>
+<body>
+    <h1>🔐
+ Sistema de Acceso</h1>
+
+    <div id="login-area">
+        <script>
+            var nombre, contrasena;
+            alert("INICIA SESIÓN PARA JUGAR");
+            nombre = prompt("USUARIO:");
+            contrasena = prompt("CONTRASEÑA:");
+
+            if (nombre == "profe" && contrasena == "2025") {
+                document.write("<h2 style='color:green;'>¡ACCESO CONCEDIDO!</h2>");
+                document.write("<p>Hola " + nombre + ", ahora puedes jugar.</p>");
+                document.write("<hr>");
+                document.write("<h3>🎮JUEGO DISPONIBLE:</h3>");
+                document.write("<p><a href='piepaptij.html' target='_blank'>");
+                document.write("Haz clic aquí para jugar Piedra, Papel o Tijeras");
+                document.write("</a></p>");
+                document.write("<div id='juego'></div>");
+            } else {
+                document.write("<h2 style='color:red;'>ACCESO DENEGADO</h2>");
+                document.write("<p>Credenciales incorrectas.</p>");
+                document.write("<button onclick='location.reload()'>Volver a intentar</button>");
+            }
+        </script>
+    </div>

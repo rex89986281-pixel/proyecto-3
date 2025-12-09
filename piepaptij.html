@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<body>
+    <h1>Piedra, Papel o Tijeras</h1>
+    
+    <button onclick="jugar(1)">Piedra (1)</button>
+    <button onclick="jugar(2)">Papel (2)</button>
+    <button onclick="jugar(3)">Tijeras (3)</button>
+    
+    <div id="resultado" style="margin-top: 20px; font-size: 18px;"></div>
+
+    <script>
+        function jugar(usuario) {
+            
+            var pc = Math.floor(Math.random() * 3) + 1;
+            
+            
+            var texto = "Tú: " + nombreOpcion(usuario) + "<br>";
+            texto += "PC: " + nombreOpcion(pc) + "<br><br>";
+            
+            
+            if (usuario == pc) {
+                texto += "<strong style='color:orange;'>EMPATE</strong>";
+            } else if (
+                (usuario == 1 && pc == 3) ||
+                (usuario == 2 && pc == 1) ||
+                (usuario == 3 && pc == 2)
+            ) {
+                texto += "<strong style='color:green;'>¡GANASTE!</strong>";
+            } else {
+                texto += "<strong style='color:red;'>Perdiste</strong>";
+            }
+            
+          
+            document.getElementById("resultado").innerHTML = texto;
+        }
+        
+        function nombreOpcion(num) {
+            if (num == 1) return "Piedra 🪨";
+            if (num == 2) return "Papel 📄";
+            if (num == 3) return "Tijeras ✂️";
+            return "Inválido";
+        }
+    </script>
+</body>
+</html>
